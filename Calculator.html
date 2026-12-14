@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Calculator 
+        </title>
+
+        <!-----CSS code part----->
+        <style>
+            .calculator {
+            display: inline-block;
+            border: 2px solid black;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px;
+        }
+
+            body {
+                text-align: center;
+                font-family: Arial, Helvetica, sans-serif;
+                margin-top: 50px;
+            }
+
+            #screen {
+                display: block;
+                width: 220px;
+                height: 50px;
+                border: 2px solid black;
+                border-radius: 8px;
+                background-color: white;
+                margin: 20px auto;
+                font-size: 30px;
+                padding: 10px;
+                text-align: right;
+                color: black;
+                overflow: hidden;
+            }
+
+            button {
+                width: 50px;
+                height: 50px;
+                margin: 5px;
+                font-size: 15px;
+                
+            }
+
+            buttonback {
+                width:  100px;
+                height: 50px;
+                margin: 5px;
+                font-size: 15px;
+                border: 1px solid black;
+                margin: 20px;
+                font: 30px;
+                padding: 10px;
+                
+            }
+        </style>
+
+        <body>
+            <div class="calculator">
+            <div id="screen"></div>
+
+            <h1>Calculator</h1>
+
+
+            <button onclick="show(1)">1</button>
+            <button onclick="show(2)">2</button>
+            <button onclick="show(3)">3</button>
+            <button class="clear" onclick="clearScreen()">C</button><br>
+
+            <button onclick="show(4)">4</button>
+            <button onclick="show(5)">5</button>
+            <button onclick="show(6)">6</button>
+            <button onclick="showcalculate('/')">/</button><br>
+
+            <button onclick="show(7)">7</button>
+            <button onclick="show(8)">8</button>
+            <button onclick="show(9)">9</button>
+            <button onclick="showcalculate('*')">*</button><br>
+
+            <button onclick="show(0)">0</button>
+            <button onclick="showcalculate('-')">-</button>
+            <button onclick="showcalculate('+')">+</button>
+            
+            <button onclick="answer()">=</button><br><br>
+
+            <buttonback onclick="rm()">back</buttonback>
+
+            </div>
+
+
+            <script>
+
+                let display = "";
+                let firstno = "";
+                let operator = "";
+                
+                function show(number){
+                    display += number;
+
+                    document.getElementById("screen").innerHTML = display;
+                }
+
+                function clearScreen() {
+                    display = "";
+
+                    document.getElementById("screen").innerHTML = "";
+                }
+
+                function rm() {
+                    display = display.slice(0, -1);
+
+                    document.getElementById("screen").innerHTML = display;
+                }
+
+                function showcalculate(operatorsymbol) {
+                    firstno = display;
+                    operator = operatorsymbol;
+                    display = "";
+
+                    document.getElementById("screen").innerHTML = firstno + operator;
+                }
+
+                function answer(){
+                    let secondno = Number(display);
+                    let result;
+
+                    if (operator === "+") {
+                        result = Number(firstno) + secondno;
+                    }
+                    else if (operator === "-") {
+                        result = Number(firstno) - secondno;
+                    }
+                    else if (operator === "*") {
+                        result = Number(firstno) * secondno;
+                    }
+                    else if (operator === "/") {
+                        result = Number(firstno) / secondno;
+                    }
+
+                    display = result;
+                    document.getElementById("screen").innerHTML = display;
+                }
+            </script>
+
+            
+        </body>
+
+    </head>
+</html>
